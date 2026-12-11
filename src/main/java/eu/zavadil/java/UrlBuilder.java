@@ -151,6 +151,11 @@ public class UrlBuilder {
 		return String.join("?", baseUrl, this.getQueryString());
 	}
 
+	@Override
+	public String toString() {
+		return this.buildAsString();
+	}
+
 	public URL build() {
 		String url = this.buildAsString();
 		try {

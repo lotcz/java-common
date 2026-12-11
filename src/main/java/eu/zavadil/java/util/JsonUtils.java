@@ -1,27 +1,26 @@
 package eu.zavadil.java.util;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import eu.zavadil.java.caching.Lazy;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.function.Supplier;
 
 public class JsonUtils {
 
-	public static ObjectMapper createObjectMapper() {
-		return new ObjectMapper()
-			.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-			.registerModule(new JavaTimeModule())
-			.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
-			.enable(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT)
-			.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+	public static JsonMapper createObjectMapper() {
+		return JsonMapper.builder()
+			.disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
+			.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+			.changeDefaultPropertyInclusion(incl ->
+				incl.withValueInclusion(JsonInclude.Include.NON_NULL))
+			.build();
 	}
 
-	public static Supplier<ObjectMapper> defaultMapper = new Lazy<>(JsonUtils::createObjectMapper);
+	public static Supplier<JsonMapper> defaultMapper = new Lazy<>(JsonUtils::createObjectMapper);
 
 	public static <T> String toJson(T object) {
 		try {
