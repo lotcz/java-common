@@ -7,6 +7,11 @@ import java.nio.file.Path;
 
 public class FileUtils {
 
+	public static boolean exists(String filePath) {
+		File f = new File(filePath);
+		return f.isFile();
+	}
+
 	public static void deleteDirectory(@NonNull File file) {
 		File[] files = file.listFiles();
 		if (files != null) {
@@ -31,7 +36,5 @@ public class FileUtils {
 	public static void delete(Path path) {
 		if (path != null) deleteDirectory(path.getFileName().toFile());
 	}
-
-
 
 }
